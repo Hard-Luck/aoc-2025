@@ -48,6 +48,17 @@ export class Grid<T> {
       }
     }
   }
+  findFirst(item: T) {
+    for (let y = 0; y < this.data.length; y++) {
+      const row = this.data[y];
+      for (let x = 0; x < row.length; x++) {
+        if (this.valueAt(y, x) === item) {
+          return [y, x];
+        }
+      }
+    }
+    return [-1, -1];
+  }
 }
 
 export class OutOfBoundsError extends Error {

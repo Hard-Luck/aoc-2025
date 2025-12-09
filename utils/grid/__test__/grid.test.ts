@@ -244,6 +244,26 @@ describe("Grid", () => {
       expect(mockFn).toHaveBeenCalledWith(4);
     });
   });
+  describe("findFirst", () => {
+    it("finds the first occurance in grid, scanning rows then columns", () => {
+      const cells = [
+        [1, 2],
+        [2, 2],
+      ];
+      const grid = new Grid(cells);
+      const firstTwo = grid.findFirst(2);
+      expect(firstTwo).toEqual([0, 1]);
+    });
+    it("returns [-1,-1] if no match", () => {
+      const cells = [
+        [1, 2],
+        [2, 2],
+      ];
+      const grid = new Grid(cells);
+      const firstTwo = grid.findFirst(3);
+      expect(firstTwo).toEqual([-1, -1]);
+    });
+  });
 });
 
 describe("OutOfBoundsError", () => {
