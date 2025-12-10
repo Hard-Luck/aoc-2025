@@ -45,7 +45,6 @@ export class TachyonManifolds {
   protected static validateAndNarrow(raw: Grid<string>): Grid<ManifoldEntry> {
     raw.forEachCell((cell) => {
       if (!VALID_MANIFOLD_ENTRY.includes(cell as ManifoldEntry)) {
-        console.log(cell);
         throw new ManifoldParsingError();
       }
     });
