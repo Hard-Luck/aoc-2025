@@ -29,7 +29,6 @@ export function part2(input: string) {
   const allDistances = distanceMapper.allDistances;
   const curcuitMaker = new CurcuitMakingElf(allDistances);
   curcuitMaker.group();
-  console.log(curcuitMaker.lastConnection);
   return (
     Number(curcuitMaker.lastConnection?.[0][0]) *
     Number(curcuitMaker.lastConnection?.[1][0])

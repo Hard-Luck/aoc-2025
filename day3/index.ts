@@ -37,7 +37,7 @@ export function part2(input: string): number {
         }
         if (num > switches[j]) {
           switches[j] = num;
-          resetSwitchesFromIndex(switches, j);
+          resetLightsFromIndex(switches, j);
           break;
         }
       }
@@ -64,7 +64,7 @@ function enoughSpaceRemaining(
   return lineLength - elementIndex >= switchesLength - switchIndex;
 }
 
-function resetSwitchesFromIndex(switches: number[], index: number): void {
+function resetLightsFromIndex(switches: number[], index: number): void {
   for (let i = index + 1; i < switches.length; i++) {
     switches[i] = 0;
   }

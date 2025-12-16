@@ -23,8 +23,6 @@ describe("CurcuitMakingElf", () => {
       const elf = new CurcuitMakingElf(boxDistances);
       elf.group();
       expect(elf.curcuits).toHaveLength(2);
-      console.log(elf.curcuits);
-
       expect(elf.curcuits).toContainEqual(new Set(["a", "b"]));
       expect(elf.curcuits).toContainEqual(new Set(["c", "d"]));
     });
